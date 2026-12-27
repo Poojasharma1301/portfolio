@@ -9,7 +9,7 @@ const icons = [
 $("skillList").innerHTML = Object.entries(skills).map(([k, v], i) => `<article><svg class="ico ${icons[i][0]}" viewBox="0 0 48 48" aria-hidden="true">${icons[i][1]}</svg><h3>${k}</h3>${tags(v)}</article>`).join("");
 $("expList").innerHTML = [...new Set(internships.map(i => i[1]))].map(t => `<h3 class="track">${t}</h3><div class="grid">` + internships.filter(i => i[1] === t).map(([id, , role, co, dates]) =>
   `<article><h3>${co}</h3><p>${role}<br>${dates}</p><p><a href="detail.html?e=${id}">Details and certificate</a></p></article>`).join("") + "</div>").join("");
-$("certList").innerHTML = certs.map(([t, by, d, n]) => `<article><img class="cert" src="assets/certs/c-${n}.jpg" alt="${t} certificate" loading="lazy" draggable="false"><h3>${t}</h3><p>${by}, ${d}</p></article>`).join("");
+$("certList").innerHTML = certs.map(([t, by, d, n]) => `<article><img class="cert" src="assets/certs/${n === 9 ? "bcg" : "c-" + n}.jpg" alt="${t} certificate" loading="lazy" draggable="false"><h3>${t}</h3><p>${by}, ${d}</p></article>`).join("");
 function show(cat) {
   $("projectList").innerHTML = projects.filter(p => cat === "All" || p[2] === cat).map(([id, title, , text, , s]) =>
     `<article><h3>${title}</h3><p>${text}</p>${tags(s)}<p><a href="detail.html?p=${id}">Know more</a></p></article>`).join("");
@@ -78,5 +78,3 @@ function draw() {
   if (!still) requestAnimationFrame(draw);
 }
 draw();
-// discourage saving certificate images
-addEventListener("contextmenu", e => { if (e.target.closest(".cert")) e.preventDefault(); });

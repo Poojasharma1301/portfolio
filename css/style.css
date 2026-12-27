@@ -56,3 +56,44 @@ h1{font-size:clamp(1.9rem,3.6vw,2.8rem)}h1 em{min-height:3.6em}
 .cta p{margin:0 auto 28px;max-width:48ch}.cta .btn{margin:4px}.eyebrow{display:block;color:var(--blue);text-transform:uppercase;letter-spacing:2px;font-size:13px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){.ico,.ico path{animation:none!important}}
 @media(min-width:861px){#menu{display:none}}
+.detail article{margin:18px 0}.detail article:hover{transform:none}.detail ul{padding-left:20px}.detail h1{margin-top:20px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+dialog{margin:auto;max-width:min(900px,94vw);max-height:90vh;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:#000c}dialog img{display:block;width:100%;margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+/* phones */
+@media(max-width:600px){
+ section{padding:40px 18px}
+ .hero{min-height:0;text-align:center;gap:22px;padding-top:24px}
+ .hero img{order:-1;width:auto;max-width:100%;height:38vh}
+ .badge{font-size:12px;margin-bottom:14px}
+ h1{font-size:1.75rem;margin-bottom:12px}h1 em{font-size:1.4rem;line-height:1.35;min-height:4.05em;margin-top:6px}
+ .actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn:first-child{grid-column:1/-1}.actions .btn{text-align:center;padding:12px 8px}
+ .hero .chart{display:none}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.filters button{flex:none}
+ .grid{grid-template-columns:1fr}.kpi b{font-size:2rem}
+ section#about .grid{grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:16px 8px}
+ .cta{padding:32px 16px}.cta .btn{display:block;margin:10px 0;overflow-wrap:anywhere}
+ .doc{font-size:14px}
+}
+@media(min-width:861px){.grid.four{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:14px}.grid.four article{padding:16px 12px}.grid.four h3{font-size:.95rem}}
+/* contact animations */
+.cta{position:relative;overflow:hidden;isolation:isolate}.cta:before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(transparent,#3fe0c026,transparent 35%,#a993ff2e,transparent 70%);animation:turn 14s linear infinite}
+.orb{position:absolute;z-index:-1;width:110px;height:110px;border-radius:50%;left:-20px;top:30px;background:#3fe0c022;animation:drift 7s ease-in-out infinite}.orb.two{left:auto;right:-10px;top:auto;bottom:10px;background:#a993ff2a;animation-delay:-3s}
+@keyframes drift{50%{transform:translate(30px,35px) scale(1.25)}}
+.mail{animation:bob 3s ease-in-out infinite}.cta .btn{transition:transform .2s,box-shadow .2s}.cta .btn:hover{transform:translateY(-4px);box-shadow:0 8px 22px #3fe0c055}
+.cta h2{background:linear-gradient(90deg,var(--ink),var(--blue),var(--ink)) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}@keyframes shine{to{background-position:200%}}
+@media(prefers-reduced-motion:reduce){.cta:before,.orb,.mail,.cta h2{animation:none}}
+/* Key impact and Skills: always one row */
+.grid.four{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px}
+.grid.four article{flex:1 1 0;min-width:0;padding:16px 10px;overflow-wrap:break-word}
+.grid.four h3{font-size:.95rem}.grid.four p{font-size:13px}.grid.four .ico{width:40px;height:40px}.grid.four .kpi b{font-size:2rem}.grid.four .tags span{font-size:11px;padding:3px 6px}
+@media(max-width:760px){.grid.four{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.grid.four article{flex:0 0 42%;scroll-snap-align:start}#skillList article{flex-basis:68%}}
+#about .lead{max-width:none;margin-bottom:12px}
+/* phones: stack cards, no sideways scrolling */
+@media(max-width:760px){
+ .grid.four{flex-direction:column;overflow:visible;padding-bottom:0;gap:12px}
+ .grid.four article,#skillList article{flex:none;width:100%}
+ .grid.four p{font-size:14px}.grid.four .tags span{font-size:12px;padding:3px 8px}
+ .filters{flex-wrap:wrap;overflow:visible;padding-bottom:0}.filters button{padding:8px 14px}
+}
