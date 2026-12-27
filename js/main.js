@@ -78,3 +78,4 @@ function draw() {
   if (!still) requestAnimationFrame(draw);
 }
 draw();
+document.getElementById("photo").src = "assets/profile.jpg";
