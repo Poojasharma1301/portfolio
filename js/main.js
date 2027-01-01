@@ -9,8 +9,9 @@ const icons = [
 $("skillList").innerHTML = Object.entries(skills).map(([k, v], i) => `<article><svg class="ico ${icons[i][0]}" viewBox="0 0 48 48" aria-hidden="true">${icons[i][1]}</svg><h3>${k}</h3>${tags(v)}</article>`).join("");
 $("expList").innerHTML = [...new Set(internships.map(i => i[1]))].map(t => `<h3 class="track">${t}</h3><div class="grid">` + internships.filter(i => i[1] === t).map(([id, , role, co, dates]) =>
   `<article><h3>${co}</h3><p>${role}<br>${dates}</p><p><a href="detail.html?e=${id}">Details and certificate</a></p></article>`).join("") + "</div>").join("");
-$("certList").innerHTML = certs.map(([t, by, d, n]) => `<article><img class="cert" src="assets/certs/${n === 9 ? "bcg" : "c-" + n}.jpg" alt="${t} certificate" loading="lazy" draggable="false"><h3>${t}</h3><p>${by}, ${d}</p></article>`).join("");
+$("certList").innerHTML = certs.map(([t, by, d, n]) => `<article><img class="cert" src="assets/certs/${n === 9 ? "bcg" : "c-" + n}.jpg" alt="${t} certificate" loading="lazy" draggable="false"><h3>${t}</h3><p>${by}, ${d}</p><p>${view("View certificate", [`assets/certs/${n === 9 ? "bcg" : "c-" + n}.jpg`])}</p></article>`).join("");
 function show(cat) {
+  sessionStorage.setItem("filter", cat);
   $("projectList").innerHTML = projects.filter(p => cat === "All" || p[2] === cat).map(([id, title, , text, , s]) =>
     `<article><h3>${title}</h3><p>${text}</p>${tags(s)}<p><a href="detail.html?p=${id}">Know more</a></p></article>`).join("");
   [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
@@ -18,7 +19,8 @@ function show(cat) {
 ["All", ...new Set(projects.map(p => p[2]))].forEach(c => {
   const b = document.createElement("button"); b.textContent = c; b.onclick = () => show(c); $("filters").append(b);
 });
-show("All");
+const saved = sessionStorage.getItem("filter");
+show(projects.some(p => p[2] === saved) ? saved : "All");
 const menu = $("menu"), nav = document.querySelector("nav");
 menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
 nav.onclick = () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", false); };
@@ -79,3 +81,11 @@ function draw() {
 }
 draw();
 document.getElementById("photo").src = "assets/profile.jpg";
+// remember the scroll position when opening a detail page, and restore it on Back
+addEventListener("click", e => { if (e.target.closest('a[href^="detail.html"]')) sessionStorage.setItem("y", scrollY); });
+addEventListener("load", () => {
+  if (!sessionStorage.getItem("back")) return;
+  sessionStorage.removeItem("back");
+  document.querySelectorAll(".reveal").forEach(s => s.classList.add("in"));
+  setTimeout(() => scrollTo({ top: +sessionStorage.getItem("y"), behavior: "instant" }), 80);
+});

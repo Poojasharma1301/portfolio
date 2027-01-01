@@ -12,6 +12,9 @@ if (e) {
   const [id, title, , text, points, s, repo] = p;
   html += `<h1>${title}</h1><p>${text}</p>` + (details[id] || [["Main points", points]]).map(([h, items]) => card(h, list(items))).join("") +
     card("Skills", `<div class="tags">${s.map(t => `<span>${t}</span>`).join("")}</div>`) +
-    `<p><a class="btn" href="${repo ? GH + "/" + repo : GH}" target="_blank">${repo ? "View code on GitHub" : "Visit my GitHub profile"}</a></p>`;
+    `<p><a class="btn" href="${repo ? GH + "/" + repo : GH}" target="_blank" rel="noopener noreferrer">${repo ? "View code on GitHub" : "Visit my GitHub profile"}</a></p>`;
 } else html += "<p>Page not found.</p>";
 document.getElementById("page").innerHTML = html;
+
+document.title = (e ? e[3] : p ? p[1] : "Page not found") + " | Pooja Sharma";
+document.querySelector("#page > a").onclick = () => sessionStorage.setItem("back", "1");
